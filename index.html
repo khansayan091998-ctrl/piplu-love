@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Good Morning Piplu ❤️</title>
+<meta charset="UTF-8">
+<style>
+body {
+  background: linear-gradient(to right, #ff758c, #ff7eb3);
+  text-align: center;
+  font-family: Arial;
+  color: white;
+  padding-top: 120px;
+}
+h1 { font-size: 45px; }
+p { font-size: 22px; margin: 20px; }
+.heart { font-size: 70px; animation: beat 1s infinite; }
+@keyframes beat {
+  0% {transform: scale(1);}
+  50% {transform: scale(1.2);}
+  100% {transform: scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="heart">❤️</div>
+<h1>Good Morning Piplu 💕</h1>
+<p id="msg"></p>
+
+<script>
+const specialDays = {
+  "14-02": "Valentine's Day 💘",
+  "08-03": "International Women's Day 🌸",
+  "01-01": "New Year 🎉"
+};
+
+let today = new Date();
+let day = String(today.getDate()).padStart(2, '0');
+let month = String(today.getMonth() + 1).padStart(2, '0');
+let key = day + "-" + month;
+
+let speciality = specialDays[key] || "Another beautiful day with you ❤️";
+
+let message = "Good Morning Piplu ❤️\n\nToday is special because: " + 
+              speciality + 
+              "\n\nYou are the most precious part of my life 💖";
+
+document.getElementById("msg").innerText = message;
+</script>
+
+</body>
+</html>
